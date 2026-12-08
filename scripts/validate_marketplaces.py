@@ -55,7 +55,7 @@ def validate_remote_sources():
         if source["source"] != "git-subdir":
             continue
         url = source["url"].removesuffix(".git")
-        match = re.fullmatch(r"https://github\\.com/([^/]+)/([^/]+)", url)
+        match = re.fullmatch(r"https://github\.com/([^/]+)/([^/]+)", url)
         assert match, f"unsupported GitHub source URL: {source['url']}"
         owner, repository = match.groups()
         path = source["path"].strip("./")
