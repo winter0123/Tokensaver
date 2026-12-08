@@ -12,7 +12,7 @@
 codex plugin marketplace add winter0123/Tokensaver
 ```
 
-Then select **TokenSaver Docs** from the Codex plugin manager. The marketplace loads the independent [SKILL + CLI package](https://github.com/winter0123/tokensaver-docs/tree/main/marketplace-plugin). You do **not** configure an MCP server. The first actual document operation may download the checked native runtime (v0.5.6) from the plugin's GitHub Releases.
+Then select **TokenSaver Docs** from the Codex plugin manager. The marketplace loads the independent [SKILL + CLI package](https://github.com/winter0123/tokensaver-docs/tree/main/marketplace-plugin). You do **not** configure an MCP server. The first actual document operation may download the pinned native runtime (v0.5.9) from the plugin's GitHub Releases.
 
 ## Claude Code
 
@@ -35,8 +35,8 @@ This points at the independent OpenCode plugin package in the same repository. T
 
 ## Runtime and status
 
-First use can require an HTTPS download from GitHub Releases, with SHA-256 verification. Native binaries are currently released for **macOS arm64/x64 and Windows x64**. Linux is source-install only. Existing standalone release ZIP installers remain supported and are not removed or migrated automatically. Image/audio AI provider choices and consent remain separate from installing the plugin.
+First use can require an HTTPS download from GitHub Releases, with SHA-256 verification. Native bundles are currently released for **macOS arm64/x64 and Windows x64**; Linux remains source-install only. Existing standalone release ZIP installers remain supported and are not removed or migrated automatically. Image/audio AI provider choices and consent remain separate from installing the plugin.
 
-These are review-branch integrations; the [Tokensaver PR](https://github.com/winter0123/Tokensaver/pull/1) and [TokenSaver Docs PR](https://github.com/winter0123/tokensaver-docs/pull/2) must both be merged before the commands target the new packages on `main`. Real host installations have not yet been verified.
+The Codex and Claude Code catalogs are published on this repository's `main` branch and point to the independent `tokensaver-docs/marketplace-plugin` directory. OpenCode is installed from its own Git package path. Marketplace validation checks catalog consistency and verifies that the remote package contains its required manifests, skill and launchers. **These checks do not replace fresh host-level installation tests** in Codex, Claude Code and OpenCode on macOS/Windows.
 
 See [installation and migration](docs/installation.md) and [how to add another plugin](docs/development.md).
