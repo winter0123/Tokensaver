@@ -35,7 +35,7 @@ Tokensaver's marketplace entries use the upstream `main` ref; the plugin code an
 
 - **Codex / Claude Code:** refresh the marketplace plugin through the respective host's plugin manager. A Tokensaver catalog change alone does not update the upstream plugin's runtime.
 - **OpenCode:** the Git-installed package is updated from its configured upstream Git source with `opencode plugin update`.
-- **Native CLI runtime:** the current package is **v0.5.10**. The Codex/Claude launchers and OpenCode runtime resolver pin the runtime release. A new runtime release requires an upstream package change that updates those pins; changing this catalog does not silently change the runtime.
+- **Native CLI runtime:** the current package is **v0.5.11**. The Codex/Claude launchers and OpenCode runtime resolver pin the runtime release. A new runtime release requires an upstream package change that updates those pins; changing this catalog does not silently change the runtime.
 
 The catalog CI checks that Codex, Claude Code and OpenCode package versions match and verifies their remote package files. It does not perform a real host installation or prove that a host has refreshed its installed plugin.
 
