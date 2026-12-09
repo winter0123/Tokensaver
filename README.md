@@ -1,10 +1,12 @@
 # Tokensaver
 
-**Lightweight marketplace for independent AI token-optimization plugins.**
+**Central catalog for independent AI token-optimization plugins.** Tokensaver lists plugins and their host-specific installation sources; it does not contain plugin engines or combine their code.
 
-| Plugin | Repository | Supported host |
-| --- | --- | --- |
-| **TokenSaver Docs** | [winter0123/tokensaver-docs](https://github.com/winter0123/tokensaver-docs) | Codex, Claude Code, OpenCode |
+| Plugin | Source repository | Current package | Supported host |
+| --- | --- | --- | --- |
+| **TokenSaver Docs** | [winter0123/tokensaver-docs](https://github.com/winter0123/tokensaver-docs) | v0.5.9 | Codex, Claude Code, OpenCode |
+
+Each plugin repository remains the source of truth for its code, tests, releases and version. The Codex and Claude Code marketplace manifests in this repository point to the independent `marketplace-plugin/` directory. OpenCode uses its own Git package path in that same upstream repository.
 
 ## Codex
 
@@ -12,7 +14,7 @@
 codex plugin marketplace add winter0123/Tokensaver
 ```
 
-Then select **TokenSaver Docs** from the Codex plugin manager. The marketplace loads the independent [SKILL + CLI package](https://github.com/winter0123/tokensaver-docs/tree/main/marketplace-plugin). You do **not** configure an MCP server. The first actual document operation may download the pinned native runtime (v0.5.9) from the plugin's GitHub Releases.
+Then select **TokenSaver Docs** from the Codex plugin manager. The marketplace loads the independent [SKILL + CLI package](https://github.com/winter0123/tokensaver-docs/tree/main/marketplace-plugin). You do **not** configure an MCP server. On first document operation, the launcher may download the pinned native runtime (v0.5.9) from the plugin repository's GitHub Releases.
 
 ## Claude Code
 
@@ -21,7 +23,7 @@ claude plugin marketplace add winter0123/Tokensaver
 claude plugin install tokensaver-docs@tokensaver
 ```
 
-The same SKILL + CLI package is installed. No manual MCP configuration.
+The same independent SKILL + CLI package is installed. No manual MCP configuration is required.
 
 ## OpenCode
 
@@ -31,12 +33,19 @@ OpenCode uses its own plugin management system, **not** the Codex/Claude marketp
 opencode plugin add 'github:winter0123/tokensaver-docs#main::path:plugins/opencode'
 ```
 
-This points at the independent OpenCode plugin package in the same repository. The plugin resolves a bundled CLI or prepares a checksummed cached runtime on first startup/use. It manages its own internal tools; the user does not register an MCP server.
+This installs the independent OpenCode package from the upstream repository. It resolves a bundled CLI or prepares a checksummed cached runtime on first use; users do not register an MCP server.
 
-## Runtime and status
+## Updates and version ownership
 
-First use can require an HTTPS download from GitHub Releases, with SHA-256 verification. Native bundles are currently released for **macOS arm64/x64 and Windows x64**; Linux remains source-install only. Existing standalone release ZIP installers remain supported and are not removed or migrated automatically. Image/audio AI provider choices and consent remain separate from installing the plugin.
+- **Plugin code and releases:** maintained only in each plugin's own repository.
+- **Codex / Claude Code catalog:** this repository tells the host where the independent package lives. Refresh the marketplace/plugin through the host's plugin manager to receive upstream package changes.
+- **OpenCode package:** installed from the upstream Git path above; use `opencode plugin update` to refresh that Git-installed package.
+- **Native runtime:** the package launchers pin a release version. Updating the marketplace catalog alone does not change that pin; a new upstream plugin release must update its launchers/runtime resolver as well.
 
-The Codex and Claude Code catalogs are published on this repository's `main` branch and point to the independent `tokensaver-docs/marketplace-plugin` directory. OpenCode is installed from its own Git package path. Marketplace validation checks catalog consistency and verifies that the remote package contains its required manifests, skill and launchers. **These checks do not replace fresh host-level installation tests** in Codex, Claude Code and OpenCode on macOS/Windows.
+The validator checks that the Codex, Claude Code and OpenCode package versions agree and that their required remote files exist. These checks do **not** replace fresh installation/update tests in actual Codex, Claude Code and OpenCode clients.
+
+## Runtime support
+
+Native bundles are currently released for **macOS arm64/x64 and Windows x64**; Linux remains source-install only. Existing standalone release ZIP installers remain supported and are not removed or migrated automatically. Image/audio provider choices and consent remain separate from installing the plugin.
 
 See [installation and migration](docs/installation.md) and [how to add another plugin](docs/development.md).
