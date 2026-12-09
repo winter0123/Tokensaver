@@ -52,7 +52,7 @@ def fetch_remote_text(url):
 
 def source_base(source):
     url = source["url"].removesuffix(".git")
-    match = re.fullmatch(r"https://github\\.com/([^/]+)/([^/]+)", url)
+    match = re.fullmatch(r"https://github\.com/([^/]+)/([^/]+)", url)
     assert match, f"unsupported GitHub source URL: {source['url']}"
     owner, repository = match.groups()
     path = source["path"].strip("./")
@@ -95,7 +95,7 @@ def validate_marketplace_packages():
         assert codex_version == claude_version, "Codex and Claude package versions differ"
 
         shell_version = re.search(r"(?m)^version=v?([0-9]+\\.[0-9]+\\.[0-9]+)$", contents["scripts/run.sh"])
-        powershell_version = re.search(r"(?m)^\\$version = 'v?([0-9]+\\.[0-9]+\\.[0-9]+)'$", contents["scripts/run.ps1"])
+        powershell_version = re.search(r"(?m)^\$version = 'v?([0-9]+\\.[0-9]+\\.[0-9]+)'$", contents["scripts/run.ps1"])
         assert shell_version and shell_version.group(1) == codex_version, (
             "macOS launcher version does not match marketplace manifests"
         )
