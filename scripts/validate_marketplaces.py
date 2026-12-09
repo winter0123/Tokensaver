@@ -94,8 +94,8 @@ def validate_marketplace_packages():
         assert codex_version and claude_version, "marketplace package version is missing"
         assert codex_version == claude_version, "Codex and Claude package versions differ"
 
-        shell_version = re.search(r"(?m)^version=v?([0-9]+\\.[0-9]+\\.[0-9]+)$", contents["scripts/run.sh"])
-        powershell_version = re.search(r"(?m)^\$version = 'v?([0-9]+\\.[0-9]+\\.[0-9]+)'$", contents["scripts/run.ps1"])
+        shell_version = re.search(r"(?m)^version=v?([0-9]+\.[0-9]+\.[0-9]+)$", contents["scripts/run.sh"])
+        powershell_version = re.search(r"(?m)^\$version = 'v?([0-9]+\.[0-9]+\.[0-9]+)'$", contents["scripts/run.ps1"])
         assert shell_version and shell_version.group(1) == codex_version, (
             "macOS launcher version does not match marketplace manifests"
         )
@@ -128,7 +128,7 @@ def validate_opencode_package(versions):
     index_source = fetch_remote_text(f"{base}/index.js")
     runtime_source = fetch_remote_text(f"{base}/runtime.js")
     assert "ensureTokenSaverExecutable" in index_source, "OpenCode entry point does not use the runtime resolver"
-    runtime_version = re.search(r"""(?m)^const VERSION = ['"]v?([0-9]+\\.[0-9]+\\.[0-9]+)['"];""", runtime_source)
+    runtime_version = re.search(r"""(?m)^const VERSION = ['"]v?([0-9]+\.[0-9]+\.[0-9]+)['"];""", runtime_source)
     assert runtime_version and runtime_version.group(1) == package_version, (
         "OpenCode runtime version does not match package and marketplace versions"
     )
