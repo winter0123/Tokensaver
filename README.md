@@ -4,7 +4,7 @@
 
 | Plugin | Source repository | Current package | Supported host |
 | --- | --- | --- | --- |
-| **TokenSaver Docs** | [winter0123/tokensaver-docs](https://github.com/winter0123/tokensaver-docs) | v0.5.11 | Codex, Claude Code, OpenCode |
+| **TokenSaver Docs** | [winter0123/tokensaver-docs](https://github.com/winter0123/tokensaver-docs) | v0.5.14 | Codex, Claude Code, OpenCode |
 
 Each plugin repository remains the source of truth for its code, tests, releases and version. The Codex and Claude Code marketplace manifests in this repository point to the independent `marketplace-plugin/` directory. OpenCode uses its own Git package path in that same upstream repository.
 
@@ -14,7 +14,7 @@ Each plugin repository remains the source of truth for its code, tests, releases
 codex plugin marketplace add winter0123/Tokensaver
 ```
 
-Then select **TokenSaver Docs** from the Codex plugin manager. The marketplace loads the independent [SKILL + CLI package](https://github.com/winter0123/tokensaver-docs/tree/main/marketplace-plugin). You do **not** configure an MCP server. On first document operation, the launcher may download the pinned native runtime (v0.5.11) from the plugin repository's GitHub Releases.
+Then select **TokenSaver Docs** from the Codex plugin manager. The marketplace loads the independent [SKILL + CLI package](https://github.com/winter0123/tokensaver-docs/tree/main/marketplace-plugin). You do **not** configure an MCP server. On first document operation, the launcher may download the pinned native runtime (v0.5.14) from the plugin repository's GitHub Releases.
 
 ## Claude Code
 
